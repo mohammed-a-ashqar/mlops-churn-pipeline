@@ -1,0 +1,8 @@
+{
+  "roc_auc": 0.7969,
+  "f1": 0.4179,
+  "accuracy": 0.7963,
+  "registered_version": 1,
+  "quality_gate": "passed",
+  "run_id": "e6369847c5ea42dfb75c4c5be4e90215"
+}

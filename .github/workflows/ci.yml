@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: pytest -q
+      - name: Reproduce pipeline (data -> train -> gate -> drift)
+        run: dvc repro
+      - name: Drift check on drifted traffic must fire
+        run: |
+          set +e
+          python -m src.drift --current data/prod_drifted.csv --out reports/drift_prod.json
+          test $? -eq 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-and-reports
+          path: |
+            models/
+            metrics.json
+            reports/

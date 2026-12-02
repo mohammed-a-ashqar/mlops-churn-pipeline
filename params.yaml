@@ -1,0 +1,15 @@
+data:
+  n_rows: 8000
+  seed: 42
+  test_size: 0.2
+train:
+  model: gradient_boosting   # gradient_boosting | logistic_regression
+  n_estimators: 200
+  learning_rate: 0.05
+  max_depth: 3
+  C: 1.0
+gate:
+  min_roc_auc: 0.75          # a model below this is never promoted
+drift:
+  psi_alert: 0.2             # PSI above this on any feature = drift alert
+  ks_pvalue: 0.01

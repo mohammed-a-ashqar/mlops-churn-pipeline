@@ -1,0 +1,21 @@
+stages:
+  prepare:
+    cmd: python -m src.data --params params.yaml --out data
+    deps: [src/data.py]
+    params: [data]
+    outs: [data]
+  train:
+    cmd: python -m src.train --params params.yaml --data data/train.csv --out models
+    deps: [src/train.py, data/train.csv]
+    params: [train, gate]
+    outs: [models]
+    metrics:
+      - metrics.json:
+          cache: false
+  drift:
+    cmd: python -m src.drift --reference data/train.csv --current data/prod_stable.csv --out reports/drift.json
+    deps: [src/drift.py, data/train.csv, data/prod_stable.csv]
+    params: [drift]
+    metrics:
+      - reports/drift.json:
+          cache: false

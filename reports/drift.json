@@ -1,0 +1,43 @@
+{
+  "drift_detected": false,
+  "drifted_features": [],
+  "share_drifted": 0.0,
+  "features": {
+    "tenure_months": {
+      "psi": 0.0049,
+      "ks_stat": 0.0182,
+      "ks_pvalue": 0.657,
+      "drift": false
+    },
+    "monthly_charges": {
+      "psi": 0.0091,
+      "ks_stat": 0.0324,
+      "ks_pvalue": 0.069,
+      "drift": false
+    },
+    "support_tickets": {
+      "psi": 0.001,
+      "ks_stat": 0.0136,
+      "ks_pvalue": 0.925,
+      "drift": false
+    },
+    "late_payments": {
+      "psi": 0.0016,
+      "ks_stat": 0.0191,
+      "ks_pvalue": 0.598,
+      "drift": false
+    },
+    "usage_gb": {
+      "psi": 0.003,
+      "ks_stat": 0.0244,
+      "ks_pvalue": 0.295,
+      "drift": false
+    },
+    "contract_monthly": {
+      "psi": 0.0007,
+      "ks_stat": 0.0132,
+      "ks_pvalue": 0.939,
+      "drift": false
+    }
+  }
+}
